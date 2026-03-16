@@ -1,0 +1,542 @@
+i believe its a new dawn new begining its a new run book  howp you have gon through the previous code see how good it its and its architecture 
+(D:\Projects\SIMBA-RUNBOOKS\VANGUARDDD_RunBook) analyze the scripts weel we go na use the architecture  for this runbook we are gona have a master xls too like the mndmr project 
+create the master file using this data (D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\JGBH_JMOF DATA.csv) just duplicate this file and rename it to master dont touch the data iside 
+i have created the master file with the historicall data(D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Master\Master_JGBH_JMOF DATA.csv)
+now weare getting started on a new runnbook(D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\JMOF.docx) here is the manual data(D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\JGBH_JMOF DATA.csv)
+HERE IS THE MANUALY SCRAPED DATA REPORT  no metafilet for this one lets stick to data only
+analyze them first before we started so our code will be similar to the other one
+thistime we will  have the config.py  add the necessary collumns mapinng since the sub headers and headers in the manual data will be exactly the way they are to every output and in the exact arrangemen 
+(D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\JGBH_JMOF DATA.csv)
+
+first of all this is a weird runbook from the ones we have done  so lets get to work  first of all this data is cumilative  a daily runbook  co the new datate data we will be  adding only those new rows to the meta without toching the other data pointts  the just duplicate the masster then rename it as the new data
+
+
+
+lets discuss this more as we get the scraper ready we know where the data is 
+
+
+seconndly lets move on to the to the scraper.py arcording to the runbook we are supposed to visit this urls and in a specific order(Need to save data from each link below:	
+
+ first of all weill visit this link (https://www.mof.go.jp/english/policy/jgbs/auction/calendar/)
+ wen the link the link loads  we se a page like this with all the years (D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\image1.png)
+ so the config we can set wich year month and data we want to scrape if it s year only we scrape the whole year if year and month we scrape that month in that year all of it    if its none we always look for the latest file base on the date we are running the script and the data available in the master
+
+ back to the scraper here is the sample of the page (D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\sample.txt)  so what we are after is this container containing year and month links keep track of this (<div id="main-base">
+<div id="main-base" sizcache="2" sizset="0">
+<h2 class="decoC2">2026</h2>
+<table class="table5" sizcache="2" sizset="0" cellspacing="0" cellpadding="0" border="0">
+<tbody sizcache="2" sizset="0">
+<tr class="month">
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2601e.htm">Jan.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2602e.htm">Feb.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2603e.htm">Mar.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2604e.htm">Apr.</a></td>
+<td>May</td>
+<td>Jun.</td>
+<td>Jul.</td>
+<td>Aug.</td>
+<td>Sep.</td>
+<td>Oct.</td>
+<td>Nov.</td>
+<td>Dec.</td>
+</tr>
+</tbody>
+</table>
+<div id="main-base" sizcache="2" sizset="0"><br class="clmclear">
+<div id="main-base">
+<div id="main-base" sizcache="2" sizset="0">
+<h2 class="decoC2">2025</h2>
+<table class="table5" sizcache="2" sizset="0" cellspacing="0" cellpadding="0" border="0">
+<tbody sizcache="2" sizset="0">
+<tr class="month">
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2501e.htm">Jan.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2502e.htm">Feb.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2503e.htm">Mar.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2504e.htm">Apr.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2505e.htm">May</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2506e.htm">Jun.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2507e.htm">Jul.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2508e.htm">Aug.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2509e.htm">Sep.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2510e.htm">Oct.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2511e.htm">Nov.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2512e.htm">Dec.</a></td>
+</tr>
+</tbody>
+</table>
+<div id="main-base" sizcache="2" sizset="0"><br class="clmclear">
+<h2 class="decoC2">2024</h2>
+<table class="table5" sizcache="2" sizset="0" cellspacing="0" cellpadding="0" border="0">
+<tbody sizcache="2" sizset="0">
+<tr class="month">
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2401e.htm">Jan.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2402e.htm">Feb.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2403e.htm">Mar.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2404e.htm">Apr.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2405e.htm">May</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2406e.htm">Jun.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2407e.htm">Jul.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2408e.htm">Aug.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2409e.htm">Sep.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2410e.htm">Oct.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2411e.htm">Nov.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2412e.htm">Dec.</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<ul>
+<ul>
+<li><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2405ae.htm">The alteration of the calendar for auctions in May 2024</a></li>
+<li><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2402ae.htm">The alteration of the calendar for auctions in February 2024</a></li>
+</ul>
+</ul>
+</ul>
+<div id="main-base">
+<div id="main-base" sizcache="2" sizset="0">
+<h2 class="decoC2">2023</h2>
+<table class="table5" sizcache="2" sizset="0" cellspacing="0" cellpadding="0" border="0">
+<tbody sizcache="2" sizset="0">
+<tr class="month">
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2301e.htm">Jan.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2302e.htm">Feb.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2303e.htm">Mar.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2304e.htm">Apr.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2305e.htm">May</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2306e.htm">Jun.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2307e.htm">Jul.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2308e.htm">Aug.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2309e.htm">Sep.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2310e.htm">Oct.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2311e.htm">Nov.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2312e.htm">Dec.</a></td>
+</tr>
+</tbody>
+</table>
+<div id="main-base" sizcache="2" sizset="0"><br class="clmclear">
+<h2 class="decoC2">2022</h2>
+<table class="table5" sizcache="2" sizset="0" cellspacing="0" cellpadding="0" border="0">
+<tbody sizcache="2" sizset="0">
+<tr class="month">
+<td><a href="./2201e.htm">Jan.</a></td>
+<td><a href="./2202e.htm">Feb.</a></td>
+<td><a href="./2203e.htm">Mar.</a></td>
+<td><a href="./2204e.htm">Apr.</a></td>
+<td><a href="./2205e.htm">May</a></td>
+<td><a href="./2206e.htm">Jun.</a></td>
+<td><a href="./2207e.htm">Jul.</a></td>
+<td><a href="./2208e.htm">Aug.</a></td>
+<td><a href="./2209e.htm">Sep.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2210e.htm">Oct.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2211e.htm">Nov.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2212e.htm">Dec.</a></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<ul>
+<ul>
+<li><a href="/english/policy/jgbs/auction/calendar/0408be.htm">The alteration of the calendar for auctions in August 2022</a></li>
+</ul>
+</ul>
+</ul>
+<div id="main-base"><br>
+<ul>
+<ul>
+<ul></ul>
+</ul>
+</ul>
+<ul>
+<ul>
+<ul></ul>
+</ul>
+</ul>
+<h2 class="decoC2">Historical Data of Auction Results</h2>
+<ul>
+<ul class="arrowList">
+<li><a href="../past_auction_results/index.html">Historical Data of Auction Results</a></li>
+</ul>
+<!--=========== /main-base ==========-->
+<ul></ul>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>)  so given that today is january, 29,2026 we look for the first link we find 2026 (<h2 class="decoC2">2026</h2>) then check that table beloww 2026 (<tbody sizcache="2" sizset="0">
+<tr class="month">
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2601e.htm">Jan.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2602e.htm">Feb.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2603e.htm">Mar.</a></td>
+<td><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2604e.htm">Apr.</a></td>
+<td>May</td>
+<td>Jun.</td>
+<td>Jul.</td>
+<td>Aug.</td>
+<td>Sep.</td>
+<td>Oct.</td>
+<td>Nov.</td>
+<td>Dec.</td>
+</tr>
+</tbody>)( then we pick the month wich is january (<a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/2601e.htm">Jan.</a>) we click the actual link it will lead us to another page looking like this (D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\sample2.txt)(D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\image2.png)the auction calender for january 2026 )we will find a section like this (<div id="main-base" sizcache="17" sizset="0">
+<h2 style="margin-top: 0px;">(1) Government Bonds and Treasury Discount Bills</h2>
+<div sizcache="17" sizset="0">
+<table class="table2a" style="width: 100%; height: 298px;" sizcache="17" sizset="0" cellspacing="0" cellpadding="0" border="0">
+<thead sizcache="17" sizset="0">
+<tr style="height: 58px;">
+<th style="height: 58px; width: 15.0117%;">Auction Date</th>
+<th style="height: 58px; width: 38.2751%;">Issue</th>
+<th style="height: 58px; width: 15.711%;">Auction<br>Announcement</th>
+<th style="height: 58px; width: 18.2751%;">Auction<br>Result</th>
+<th style="height: 58px; width: 12.6807%;">Non-price -<br>competitive<br>Auction II</th>
+</tr>
+</thead>
+<tbody sizcache="2" sizset="1">
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 6, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1353)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20251226ea.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260106.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 6, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">10-year<span>(381)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20251226ea.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260106.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260106a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 8, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (6-month)<span>(1354)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20251226eb.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260108.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 8, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">30-year<span>(89)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20251226eb.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260108.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260108a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 9, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1355)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20251226ec.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260109.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 14, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">5-year<span>(183)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260107e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260114.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260114a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 16, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1356)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20260109ea.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260116.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 16, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Liquidity Enhancement Auction<br>(remaining maturities of 5-15.5 years)</td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260109e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260116.htm">Detail</a><br><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260116a.htm">Issues Re-opened</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 19, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (1-year)<span>(1357)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20260109eb.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260119.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 20, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">20-year<span>(195)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260113e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260120.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260120a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 22, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1358)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20260115e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260122.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 22, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Liquidity Enhancement Auction<br>(remaining maturities of 1-5 years)</td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260115e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260122.htm">Detail</a><br><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260122a.htm">Issues Re-opened</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 26, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">5-year Japan Climate Transition Bonds<span>(4)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260119e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260126.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 28, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">40-year<span>(18)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260121e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260128.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260128a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 30, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1359)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20260123e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;">Detail</td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 30, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">2-year</td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260123e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;">Detail</td>
+<td style="height: 15px; width: 12.8038%;">Detail</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>)   you can see the first column is the action date  which is verry important to us so go throug the dates  be for we pick data any thing related to (	Liquidity  tern in the second column are out of bounds  we are not touching that note this and remember )back to scraping 
+as you see from the data (D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\JGBH_JMOF DATA.csv)  the first column issue  are information from the second column of this table (Issue)    like (Treasury Discount Bills (3-month)(1353),10-year(381)) and so on depending on the date for todya its gona be (<table class="table2a" style="width: 100%; height: 298px;" sizcache="17" sizset="0" cellspacing="0" cellpadding="0" border="0">
+<thead sizcache="17" sizset="0">
+<tr style="height: 58px;">
+<th style="height: 58px; width: 15.0117%;">Auction Date</th>
+<th style="height: 58px; width: 38.2751%;">Issue</th>
+<th style="height: 58px; width: 15.711%;">Auction<br>Announcement</th>
+<th style="height: 58px; width: 18.2751%;">Auction<br>Result</th>
+<th style="height: 58px; width: 12.6807%;">Non-price -<br>competitive<br>Auction II</th>
+</tr>
+</thead>
+<tbody sizcache="2" sizset="1">
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 6, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1353)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20251226ea.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260106.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 6, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">10-year<span>(381)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20251226ea.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260106.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260106a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 8, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (6-month)<span>(1354)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20251226eb.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260108.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 8, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">30-year<span>(89)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20251226eb.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260108.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260108a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 9, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1355)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20251226ec.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260109.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 14, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">5-year<span>(183)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260107e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260114.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260114a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 16, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1356)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20260109ea.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260116.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 16, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Liquidity Enhancement Auction<br>(remaining maturities of 5-15.5 years)</td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260109e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260116.htm">Detail</a><br><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260116a.htm">Issues Re-opened</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 19, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (1-year)<span>(1357)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20260109eb.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260119.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 20, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">20-year<span>(195)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260113e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260120.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260120a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 22, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1358)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20260115e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillresul/eresul20260122.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 22, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Liquidity Enhancement Auction<br>(remaining maturities of 1-5 years)</td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260115e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260122.htm">Detail</a><br><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260122a.htm">Issues Re-opened</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 26, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">5-year Japan Climate Transition Bonds<span>(4)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260119e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260126.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 28, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">40-year<span>(18)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260121e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260128.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260128a.htm">Detail</a></td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 30, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">Treasury Discount Bills (3-month)<span>(1359)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/etbill/etbillauct/auct20260123e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;">Detail</td>
+<td style="height: 15px; width: 12.8038%;">-</td>
+</tr>
+<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 30, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">2-year</td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260123e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;">Detail</td>
+<td style="height: 15px; width: 12.8038%;">Detail</td>
+</tr>
+</tbody>
+</table>)  as you see we dond have for today it hasnot come out yet meaning no reesults yet lets tes wuth yesterday first 28th  we have only one for yester day (<tr style="height: 15px;">
+<td style="width: 14.33%; height: 15px;">Jan. 28, 2026</td>
+<td class="sente" style="height: 15px; width: 37.6408%;">40-year<span>(18)</span></td>
+<td style="height: 15px; width: 15.8862%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/announcement/auct20260121e.htm">Detail</a></td>
+<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260128.htm">Detail</a></td>
+<td style="height: 15px; width: 12.8038%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260128a.htm">Detail</a></td>
+</tr>) some times there are like 2 ofr morre data for aday like for (Jan. 8, 2026) back to yesterday you san see the issue from the 2 column will be 
+(40-year(18)) Security will be be striped from that (40-year) ( any thing conserning year month or date in the issue like from this (Treasury Discount Bills (1-year)(1357))we get this (1-year) as the security from this (	5-year Japan Climate Transition Bonds(4) )we gwt this (5-year), and from this (Treasury Discount Bills (3-month)(1358) we get this (3-month)) anything concernong date duration is striped that will be the security  )
+next we look at the (Auction Result) coulumn on the table on that row we click the link it will lead us to the next page with detailed resultslike for yestar day it wass this (<td style="height: 15px; width: 18.4944%;"><a href="https://www.mof.go.jp/english/policy/jgbs/auction/calendar/eresul/eresul20260128.htm">Detail</a></td>) like the next page will look like this (D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\image3.png) here is a sample txt (D:\Projects\SIMBA-RUNBOOKS\JMOF_Runbook\Project_information\sample3.txt)
+the data is her(<div text="black" bgcolor="white">
+<p>&nbsp;</p>
+<p class="Normal" style="font-size: 18pt;" align="center"><b>Auction Result of 40-Year JGBs on January 28, 2026</b></p>
+<p>&nbsp;</p>
+<br><center>
+<div class="table-scroll">
+<table border="1" width="1033" tabindex="0">
+<tbody>
+<tr valign="top" align="center" cellpadding="4">
+<th class="Normal" width="55">Security</th>
+<th class="Normal" width="54">Issue Number</th>
+<th class="Normal" width="64">Auction Date</th>
+<th class="Normal" width="64">Issue Date</th>
+<th class="Normal" width="64">Maturity Date</th>
+<th class="Normal" width="56">Nominal Coupon</th>
+<th class="Normal" width="81">Amounts of Competitive Bids (billion yen)</th>
+<th class="Normal" width="62">Amounts of Bids Accepted (billion yen)</th>
+<th class="Normal" width="62">Price at the Highest Accepted Yield (per 100 yen)</th>
+<th class="Normal" width="62">Highest Accepted Yield</th>
+<th class="Normal" width="65">Allotment for Bids at the Highest Accepted Yield</th>
+<th class="Normal" width="64">Weighted Average Price (per 100 yen)</th>
+<th class="Normal" width="57">Yield at the Average Price</th>
+<th class="Normal" width="135">Amounts of Bids Accepted at the Non-price-competitive Auction Ⅱ for JGB Market Special Participants 　(billion yen)</th>
+</tr>
+<tr>
+<td class="Normal" align="center" width="55">40-Year</td>
+<td class="Normal" align="center" width="54">18</td>
+<td class="Normal" align="center" width="64">1/28/2026</td>
+<td class="Normal" align="center" width="64">1/29/2026</td>
+<td class="Normal" align="center" width="64">3/20/2065</td>
+<td class="Normal" align="center" width="56">3.1%</td>
+<td class="Normal" align="right" width="81">1,103.3</td>
+<td class="Normal" align="right" width="62">399.8</td>
+<td class="Normal" align="center" width="62">87.27</td>
+<td class="Normal" align="center" width="62">3.720%</td>
+<td class="Normal" align="center" width="65">65.2073%</td>
+<td class="Normal" align="center" width="64">-</td>
+<td class="Normal" align="center" width="57">-</td>
+<td class="Normal" align="center" width="135">-</td>
+</tr>
+</tbody>
+</table>
+</div>
+&nbsp;
+<p></p>
+</center></div>) we have the Security,Issue Number (Auction Date),Issue Date,Maturity Date,Nominal Coupon,Amounts of Competitive Bids (billion yen),Amounts of Bids Accepted (billion yen),Price at the Highest Accepted Yield (per 100 yen),Highest Accepted Yield,Allotment for Bids at the Highest Accepted Yield,Weighted Average Price (per 100 yen),Yield at the Average Price,Amounts of Bids Accepted at the Non-price-competitive Auction Ⅱ for JGB Market Special Participants 　(billion yen),  you mapp it accouding lu based on the headers of the master and config  thos with dash meaning are blank we leave them blank  this is a sample for 26th (<div text="black" bgcolor="white">
+<p>&nbsp;</p>
+<p class="Normal" style="font-size: 18pt;" align="center"><b>Auction Result of 5-Year Climate Transition JGBs on January 26, 2026</b></p>
+<p>&nbsp;</p>
+<br><center>
+<div class="table-scroll">
+<table border="1" width="1033" tabindex="0">
+<tbody>
+<tr valign="top" align="middle" cellpadding="4">
+<th class="Normal" width="55">Security</th>
+<th class="Normal" width="54">Issue Number</th>
+<th class="Normal" width="64">Auction Date</th>
+<th class="Normal" width="64">Issue Date</th>
+<th class="Normal" width="64">Maturity Date</th>
+<th class="Normal" width="56">Nominal Coupon</th>
+<th class="Normal" width="81">Amounts of Competitive Bids (billion yen)</th>
+<th class="Normal" width="62">Amounts of Bids Accepted (billion yen)</th>
+<th class="Normal" width="62">Price at the Highest Accepted Yield (per 100 yen)</th>
+<th class="Normal" width="62">Highest Accepted Yield</th>
+<th class="Normal" width="65">Allotment for Bids at the Highest Accepted Yield</th>
+<th class="Normal" width="64">Weighted Average Price (per 100 yen)</th>
+<th class="Normal" width="57">Yield at the Average Price</th>
+</tr>
+<tr>
+<td class="Normal" align="center" width="55">5-Year Climate Transition</td>
+<td class="Normal" align="center" width="54">4</td>
+<td class="Normal" align="center" width="64">1/26/2026</td>
+<td class="Normal" align="center" width="64">1/27/2026</td>
+<td class="Normal" align="center" width="64">12/20/2030</td>
+<td class="Normal" align="center" width="56">1.6%</td>
+<td class="Normal" align="right" width="81">1,045.4</td>
+<td class="Normal" align="right" width="62">299.9</td>
+<td class="Normal" align="center" width="62">99.61</td>
+<td class="Normal" align="center" width="62">1.684%</td>
+<td class="Normal" align="center" width="65">24.2857%</td>
+<td class="Normal" align="center" width="64">-</td>
+<td class="Normal" align="center" width="57">-</td>
+</tr>
+</tbody>
+</table>
+</div>
+&nbsp;
+<p></p>
+</center></div>) you can see its verry straight forwards
+
+ so remmember we can have more that one data poin t for the same date (Jan. 8, 2026) we are them all with its own row theyl literary have all different values from issue you will notive that 
+
+
+ the parser well get the scrapped informat read the master make a choice to append thenew values  if ther are ther or not like today no value yet so no date for today if the values are thear add the new date  and data appending not toching whet the rest of the data in the master am i clear to avoid destroying it add the new valu fill generate duplicates and rename the file as the ned data simple as that  our data will be saves in the output folldr with timestamped subfolders and latest subfolder with will always have the latesst data file and zip file 

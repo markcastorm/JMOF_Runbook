@@ -1,0 +1,35 @@
+2026-01-29 19:23:44 - root - INFO - ======================================================================
+2026-01-29 19:23:44 - root - INFO - JMOF Data Collection - Logging initialized
+2026-01-29 19:23:44 - root - INFO - Log file: ./logs\20260129_192342\jmof_20260129_192342.log
+2026-01-29 19:23:44 - root - INFO - Log level: DEBUG
+2026-01-29 19:23:44 - root - INFO - ======================================================================
+2026-01-29 19:23:44 - __main__ - INFO - Determining scraping target...
+2026-01-29 19:23:44 - __main__ - INFO - Target: 2026-01-08
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - Selenium Manager binary found at: C:\Users\casto\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\selenium\webdriver\common\windows\selenium-manager.exe
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - Executing process: C:\Users\casto\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\selenium\webdriver\common\windows\selenium-manager.exe --browser chrome --debug --language-binding python --output json
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - chromedriver not found in PATH
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - chrome detected at C:\Program Files\Google\Chrome\Application\chrome.exe
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - Running command: wmic datafile where name='C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' get Version /value
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - Output: "\r\r\n\r\r\nVersion=143.0.7499.193\r\r\n\r\r\n\r\r\n\r"
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - Detected browser: chrome 143.0.7499.193
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - Required driver: chromedriver 143.0.7499.192
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - chromedriver 143.0.7499.192 already in the cache
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - Driver path: C:\Users\casto\.cache\selenium\chromedriver\win64\143.0.7499.192\chromedriver.exe
+2026-01-29 19:23:44 - selenium.webdriver.common.selenium_manager - DEBUG - Browser path: C:\Program Files\Google\Chrome\Application\chrome.exe
+2026-01-29 19:23:44 - selenium.webdriver.common.service - DEBUG - Started executable: `C:\Users\casto\.cache\selenium\chromedriver\win64\143.0.7499.192\chromedriver.exe` in a child process with pid: 2552 using 0 to output -3
+2026-01-29 19:23:45 - selenium.webdriver.remote.remote_connection - DEBUG - POST http://localhost:59807/session {'capabilities': {'firstMatch': [{}], 'alwaysMatch': {'browserName': 'chrome', 'pageLoadStrategy': <PageLoadStrategy.normal: 'normal'>, 'browserVersion': None, 'goog:chromeOptions': {'extensions': [], 'binary': 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'args': ['--headless', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--window-size=1920,1080', '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36']}}}}
+2026-01-29 19:23:45 - urllib3.connectionpool - DEBUG - Starting new HTTP connection (1): localhost:59807
+2026-01-29 19:23:46 - urllib3.connectionpool - DEBUG - http://localhost:59807 "POST /session HTTP/1.1" 200 0
+2026-01-29 19:23:46 - selenium.webdriver.remote.remote_connection - DEBUG - Remote response: status=200 | data={"value":{"capabilities":{"acceptInsecureCerts":false,"browserName":"chrome","browserVersion":"143.0.7499.193","chrome":{"chromedriverVersion":"143.0.7499.192 (be2c1f4fd451578a9ada68a0ac12d659362b44bf-refs/branch-heads/7499@{#4083})","userDataDir":"C:\\Users\\casto\\AppData\\Local\\Temp\\scoped_dir2552_1971829322"},"fedcm:accounts":true,"goog:chromeOptions":{"debuggerAddress":"localhost:59812"},"goog:processID":21316,"networkConnectionEnabled":false,"pageLoadStrategy":"normal","platformName":"windows","proxy":{},"setWindowRect":true,"strictFileInteractability":false,"timeouts":{"implicit":0,"pageLoad":300000,"script":30000},"unhandledPromptBehavior":"dismiss and notify","webauthn:extension:credBlob":true,"webauthn:extension:largeBlob":true,"webauthn:extension:minPinLength":true,"webauthn:extension:prf":true,"webauthn:virtualAuthenticators":true},"sessionId":"6ed538a03a025e3c02fe54fd55cd9623"}} | headers=HTTPHeaderDict({'Content-Length': '906', 'Content-Type': 'application/json; charset=utf-8', 'cache-control': 'no-cache'})
+2026-01-29 19:23:46 - selenium.webdriver.remote.remote_connection - DEBUG - Finished Request
+2026-01-29 19:23:46 - selenium.webdriver.remote.remote_connection - DEBUG - POST http://localhost:59807/session/6ed538a03a025e3c02fe54fd55cd9623/timeouts {'pageLoad': 20000}
+2026-01-29 19:23:46 - urllib3.connectionpool - DEBUG - http://localhost:59807 "POST /session/6ed538a03a025e3c02fe54fd55cd9623/timeouts HTTP/1.1" 200 0
+2026-01-29 19:23:46 - selenium.webdriver.remote.remote_connection - DEBUG - Remote response: status=200 | data={"value":null} | headers=HTTPHeaderDict({'Content-Length': '14', 'Content-Type': 'application/json; charset=utf-8', 'cache-control': 'no-cache'})
+2026-01-29 19:23:46 - selenium.webdriver.remote.remote_connection - DEBUG - Finished Request
+2026-01-29 19:23:46 - scraper - INFO - Chrome driver initialized
+2026-01-29 19:23:46 - scraper - INFO - 
+======================================================================
+2026-01-29 19:23:46 - scraper - INFO - LEVEL 1: Calendar Index - Looking for 2026/01
+2026-01-29 19:23:46 - scraper - INFO - ======================================================================
+2026-01-29 19:23:46 - scraper - INFO - Navigating to https://www.mof.go.jp/english/policy/jgbs/auction/calendar/index.htm
+2026-01-29 19:23:46 - selenium.webdriver.remote.remote_connection - DEBUG - POST http://localhost:59807/session/6ed538a03a025e3c02fe54fd55cd9623/url {'url': 'https://www.mof.go.jp/english/policy/jgbs/auction/calendar/index.htm'}

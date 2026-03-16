@@ -1,0 +1,75 @@
+2026-01-29 16:10:08 - root - INFO - ======================================================================
+2026-01-29 16:10:08 - root - INFO - JMOF Data Collection - Logging initialized
+2026-01-29 16:10:08 - root - INFO - Log file: ./logs\20260129_161006\jmof_20260129_161006.log
+2026-01-29 16:10:08 - root - INFO - Log level: DEBUG
+2026-01-29 16:10:08 - root - INFO - ======================================================================
+2026-01-29 16:10:08 - __main__ - INFO - Determining scraping target...
+2026-01-29 16:10:08 - __main__ - INFO - Target: 2026-01-26
+2026-01-29 16:10:08 - selenium.webdriver.common.selenium_manager - DEBUG - Selenium Manager binary found at: C:\Users\casto\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\selenium\webdriver\common\windows\selenium-manager.exe
+2026-01-29 16:10:08 - selenium.webdriver.common.selenium_manager - DEBUG - Executing process: C:\Users\casto\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\selenium\webdriver\common\windows\selenium-manager.exe --browser chrome --debug --language-binding python --output json
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - chromedriver not found in PATH
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - chrome detected at C:\Program Files\Google\Chrome\Application\chrome.exe
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - Running command: wmic datafile where name='C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' get Version /value
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - Output: "\r\r\n\r\r\nVersion=143.0.7499.193\r\r\n\r\r\n\r\r\n\r"
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - Detected browser: chrome 143.0.7499.193
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - Required driver: chromedriver 143.0.7499.192
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - chromedriver 143.0.7499.192 already in the cache
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - Driver path: C:\Users\casto\.cache\selenium\chromedriver\win64\143.0.7499.192\chromedriver.exe
+2026-01-29 16:10:09 - selenium.webdriver.common.selenium_manager - DEBUG - Browser path: C:\Program Files\Google\Chrome\Application\chrome.exe
+2026-01-29 16:10:09 - selenium.webdriver.common.service - DEBUG - Started executable: `C:\Users\casto\.cache\selenium\chromedriver\win64\143.0.7499.192\chromedriver.exe` in a child process with pid: 9564 using 0 to output -3
+2026-01-29 16:10:09 - selenium.webdriver.remote.remote_connection - DEBUG - POST http://localhost:53498/session {'capabilities': {'firstMatch': [{}], 'alwaysMatch': {'browserName': 'chrome', 'pageLoadStrategy': <PageLoadStrategy.normal: 'normal'>, 'browserVersion': None, 'goog:chromeOptions': {'extensions': [], 'binary': 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'args': ['--headless', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--window-size=1920,1080', '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36']}}}}
+2026-01-29 16:10:09 - urllib3.connectionpool - DEBUG - Starting new HTTP connection (1): localhost:53498
+2026-01-29 16:10:10 - urllib3.connectionpool - DEBUG - http://localhost:53498 "POST /session HTTP/1.1" 200 0
+2026-01-29 16:10:10 - selenium.webdriver.remote.remote_connection - DEBUG - Remote response: status=200 | data={"value":{"capabilities":{"acceptInsecureCerts":false,"browserName":"chrome","browserVersion":"143.0.7499.193","chrome":{"chromedriverVersion":"143.0.7499.192 (be2c1f4fd451578a9ada68a0ac12d659362b44bf-refs/branch-heads/7499@{#4083})","userDataDir":"C:\\Users\\casto\\AppData\\Local\\Temp\\scoped_dir9564_554846773"},"fedcm:accounts":true,"goog:chromeOptions":{"debuggerAddress":"localhost:54371"},"goog:processID":17012,"networkConnectionEnabled":false,"pageLoadStrategy":"normal","platformName":"windows","proxy":{},"setWindowRect":true,"strictFileInteractability":false,"timeouts":{"implicit":0,"pageLoad":300000,"script":30000},"unhandledPromptBehavior":"dismiss and notify","webauthn:extension:credBlob":true,"webauthn:extension:largeBlob":true,"webauthn:extension:minPinLength":true,"webauthn:extension:prf":true,"webauthn:virtualAuthenticators":true},"sessionId":"640892a934901c9a279980d9bf0e0ca6"}} | headers=HTTPHeaderDict({'Content-Length': '905', 'Content-Type': 'application/json; charset=utf-8', 'cache-control': 'no-cache'})
+2026-01-29 16:10:10 - selenium.webdriver.remote.remote_connection - DEBUG - Finished Request
+2026-01-29 16:10:10 - selenium.webdriver.remote.remote_connection - DEBUG - POST http://localhost:53498/session/640892a934901c9a279980d9bf0e0ca6/timeouts {'pageLoad': 20000}
+2026-01-29 16:10:10 - urllib3.connectionpool - DEBUG - http://localhost:53498 "POST /session/640892a934901c9a279980d9bf0e0ca6/timeouts HTTP/1.1" 200 0
+2026-01-29 16:10:10 - selenium.webdriver.remote.remote_connection - DEBUG - Remote response: status=200 | data={"value":null} | headers=HTTPHeaderDict({'Content-Length': '14', 'Content-Type': 'application/json; charset=utf-8', 'cache-control': 'no-cache'})
+2026-01-29 16:10:10 - selenium.webdriver.remote.remote_connection - DEBUG - Finished Request
+2026-01-29 16:10:10 - scraper - INFO - Chrome driver initialized
+2026-01-29 16:10:10 - scraper - INFO - 
+======================================================================
+2026-01-29 16:10:10 - scraper - INFO - LEVEL 1: Calendar Index - Looking for 2026/01
+2026-01-29 16:10:10 - scraper - INFO - ======================================================================
+2026-01-29 16:10:10 - scraper - INFO - Navigating to https://www.mof.go.jp/english/policy/jgbs/auction/calendar/index.htm
+2026-01-29 16:10:10 - selenium.webdriver.remote.remote_connection - DEBUG - POST http://localhost:53498/session/640892a934901c9a279980d9bf0e0ca6/url {'url': 'https://www.mof.go.jp/english/policy/jgbs/auction/calendar/index.htm'}
+2026-01-29 16:10:30 - urllib3.connectionpool - DEBUG - http://localhost:53498 "POST /session/640892a934901c9a279980d9bf0e0ca6/url HTTP/1.1" 500 0
+2026-01-29 16:10:30 - selenium.webdriver.remote.remote_connection - DEBUG - Remote response: status=500 | data={"value":{"error":"timeout","message":"timeout: Timed out receiving message from renderer: 17.619\n  (Session info: chrome=143.0.7499.193)","stacktrace":"Symbols not available. Dumping unresolved backtrace:\n\t0x7ff6af6988d5\n\t0x7ff6af698930\n\t0x7ff6af47165d\n\t0x7ff6af45e847\n\t0x7ff6af45e5bd\n\t0x7ff6af45c20a\n\t0x7ff6af45cbcf\n\t0x7ff6af46bb8a\n\t0x7ff6af48223f\n\t0x7ff6af48940a\n\t0x7ff6af45d375\n\t0x7ff6af481df2\n\t0x7ff6af51b080\n\t0x7ff6af4bac29\n\t0x7ff6af4bba93\n\t0x7ff6af9b0620\n\t0x7ff6af9aaf60\n\t0x7ff6af9c96c6\n\t0x7ff6af6b5dd4\n\t0x7ff6af6bed7c\n\t0x7ff6af6a1ff4\n\t0x7ff6af6a21a5\n\t0x7ff6af687ed2\n\t0x7ffd3111259d\n\t0x7ffd3222af78\n"}} | headers=HTTPHeaderDict({'Content-Length': '661', 'Content-Type': 'application/json; charset=utf-8', 'cache-control': 'no-cache'})
+2026-01-29 16:10:30 - selenium.webdriver.remote.remote_connection - DEBUG - Finished Request
+2026-01-29 16:10:30 - scraper - ERROR - Error loading page: Message: timeout: Timed out receiving message from renderer: 17.619
+  (Session info: chrome=143.0.7499.193)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6af6988d5
+	0x7ff6af698930
+	0x7ff6af47165d
+	0x7ff6af45e847
+	0x7ff6af45e5bd
+	0x7ff6af45c20a
+	0x7ff6af45cbcf
+	0x7ff6af46bb8a
+	0x7ff6af48223f
+	0x7ff6af48940a
+	0x7ff6af45d375
+	0x7ff6af481df2
+	0x7ff6af51b080
+	0x7ff6af4bac29
+	0x7ff6af4bba93
+	0x7ff6af9b0620
+	0x7ff6af9aaf60
+	0x7ff6af9c96c6
+	0x7ff6af6b5dd4
+	0x7ff6af6bed7c
+	0x7ff6af6a1ff4
+	0x7ff6af6a21a5
+	0x7ff6af687ed2
+	0x7ffd3111259d
+	0x7ffd3222af78
+
+2026-01-29 16:10:30 - scraper - ERROR - Failed to get monthly calendar URL
+2026-01-29 16:10:30 - selenium.webdriver.remote.remote_connection - DEBUG - DELETE http://localhost:53498/session/640892a934901c9a279980d9bf0e0ca6 {}
+2026-01-29 16:10:30 - urllib3.connectionpool - DEBUG - http://localhost:53498 "DELETE /session/640892a934901c9a279980d9bf0e0ca6 HTTP/1.1" 200 0
+2026-01-29 16:10:30 - selenium.webdriver.remote.remote_connection - DEBUG - Remote response: status=200 | data={"value":null} | headers=HTTPHeaderDict({'Content-Length': '14', 'Content-Type': 'application/json; charset=utf-8', 'cache-control': 'no-cache'})
+2026-01-29 16:10:30 - selenium.webdriver.remote.remote_connection - DEBUG - Finished Request
+2026-01-29 16:10:32 - scraper - INFO - Browser closed
+2026-01-29 16:10:32 - __main__ - ERROR - Failed to scrape auction data
